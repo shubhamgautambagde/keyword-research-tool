@@ -1,0 +1,11 @@
+config.php
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+storage/*
+!storage/.gitkeep
+*.log
+.DS_Store

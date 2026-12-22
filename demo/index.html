@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeywordScope — Keyword Research Tool | Live Demo</title><meta name="description" content="Expand seed keywords, classify intent, cluster topics, import your own metrics and export shortlists. Interactive demo with labeled sample estimates.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#231942;background:#faf8ff;line-height:1.55}
+a{color:inherit}.wrap{max-width:1180px;margin-left:auto;margin-right:auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+nav{position:sticky;top:0;z-index:50;background:rgba(35,16,72,.85);backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:900;font-size:1.25rem;text-decoration:none}.logo span{color:#fbbf24}.links{display:flex;gap:22px}.links a{text-decoration:none;opacity:.92;font-weight:600}
+.burger{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.hero{background:radial-gradient(800px 420px at 88% 0%,#f59e0b44,transparent),linear-gradient(135deg,#1e1046,#4c1d95 58%,#7c3aed);color:#fff;padding-top:72px;padding-bottom:72px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#fcd34d}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin:.4rem 0}h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:.2rem 0 1rem}h3{margin:.2rem 0 .5rem}
+.lead{font-size:1.15rem;opacity:.93;max-width:640px}.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 24px;background:#fbbf24;color:#2a1503;margin:6px 8px 6px 0}
+.btn.alt{background:transparent;color:#fff;border:1px solid #ffffff88}.btn.dark{background:#6d28d9;color:#fff}.btn.ghost{background:#ede9fe;color:#4c1d95}.btn.small{padding:8px 16px;font-size:.9rem}
+.mock{background:rgba(255,255,255,.97);color:#231942;border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.mock .bar{display:flex;gap:7px;margin-bottom:14px}.dot{width:11px;height:11px;border-radius:50%;background:#f87171}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}
+.kwrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee7fb;font-size:.93rem}
+.pill{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}.info{background:#e0f2fe;color:#075985}.trans{background:#dcfce7;color:#166534}.comm{background:#fef3c7;color:#92400e}.navi{background:#ede9fe;color:#5b21b6}
+section{padding-top:64px;padding-bottom:64px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#fff;border:1px solid #e7defa;border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(35,16,72,.06)}
+.card svg{width:34px;height:34px;stroke:#7c3aed}.muted{color:#6b6486}.tool{background:#fff;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 50px rgba(35,16,72,.10);border:1px solid #e7defa}
+label{font-weight:700;font-size:.92rem}input,select{width:100%;padding:12px 14px;border:1px solid #d8cdf3;border-radius:12px;font:inherit;margin-top:6px;background:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:170px}.row .narrow{flex:0 1 auto;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #f0eafc;vertical-align:top}th{cursor:pointer;white-space:nowrap}
+.tblwrap{overflow-x:auto}.diffbar{height:8px;background:#f0eafc;border-radius:99px;overflow:hidden;min-width:70px}.diffbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.noticebox{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px 18px;margin:18px 0}
+.price{font-size:2.2rem;font-weight:900}.featured{border:2px solid #7c3aed;transform:translateY(-6px)}
+details{background:#fff;border:1px solid #e7defa;border-radius:14px;padding:16px 20px;margin-bottom:12px}summary{cursor:pointer;font-weight:800}
+footer{background:#1e1046;color:#ddd3f5;padding-top:36px;padding-bottom:36px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1e1046;color:#fff;padding:12px 22px;border-radius:999px;display:none;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.fav{background:none;border:0;font-size:1.15rem;cursor:pointer;color:#c4b5fd;padding:2px 6px}.fav.on{color:#f59e0b}
+.chip{display:inline-block;background:#ede9fe;color:#4c1d95;border-radius:999px;padding:6px 14px;margin:4px 6px 4px 0;font-size:.9rem;cursor:pointer;border:0;font:inherit}
+.savedItem{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #ece4fb;border-radius:12px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}.stat{background:#f5f1ff;border-radius:14px;padding:16px}.stat b{font-size:1.5rem;display:block}
+.catbar{height:10px;background:#e9e1fb;border-radius:99px;overflow:hidden}.catbar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#f59e0b)}
+@media(max-width:860px){.grid2,.cards,.bars{grid-template-columns:1fr}.links{display:none;position:absolute;top:62px;left:16px;right:16px;background:#2c1660;border-radius:14px;padding:16px;flex-direction:column}.links.open{display:flex}.burger{display:block}.featured{transform:none}}
+</style></head><body>
+<nav><div class="wrap navin"><a class="logo" href="#top">Keyword<span>Scope</span></a>
+<button class="burger" id="burger" aria-label="Open menu">☰ Menu</button>
+<div class="links" id="links"><a href="#tool">Live Demo</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#limits">Honest Limits</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap grid2"><div>
+<p class="eyebrow">Keyword Research Tool · Core PHP 8.3 + MySQL</p>
+<h1>Turn one seed keyword into a content plan.</h1>
+<p class="lead">Expand seeds into questions, commercial and long-tail ideas, classify intent, cluster topics, import your own metrics, and export shortlists you can act on.</p>
+<a class="btn" href="#tool">▶ Try the working demo</a><a class="btn alt" href="#pricing">See pricing</a>
+<p style="opacity:.88">Metrics on this page are <strong>labeled sample estimates</strong>. The full app never invents volume or CPC — real numbers come from your CSV import or a provider you connect with your own keys.</p>
+</div><div class="mock" aria-label="Product preview">
+<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<h3>Seed: “coffee shop marketing”</h3><p class="muted">Sample estimates — not real search data</p>
+<div class="kwrow"><span>how to market a coffee shop</span><span class="pill info">INFORMATIONAL</span></div>
+<div class="kwrow"><span>coffee shop marketing agency</span><span class="pill comm">COMMERCIAL</span></div>
+<div class="kwrow"><span>coffee shop marketing cost</span><span class="pill trans">TRANSACTIONAL</span></div>
+<div class="kwrow"><span>best coffee shop marketing ideas</span><span class="pill comm">COMMERCIAL</span></div>
+<div class="kwrow"><span>coffee shop marketing near me</span><span class="pill trans">TRANSACTIONAL</span></div>
+<p class="muted">Intent rules are transparent and editable per keyword in the full app.</p>
+</div></div></header>
+
+<section id="tool"><div class="wrap">
+<p class="eyebrow" style="color:#7c3aed">Working demo — try it now</p><h2>Expand a seed keyword</h2>
+<div class="noticebox"><strong>Honest demo note:</strong> ideas are generated locally by modifier rules, and volume / difficulty / CPC below are <strong>deterministic sample estimates</strong> for testing the interface — not real search data. Real metrics need your Keyword Planner CSV import or a keyword-data API connected with your own credentials.</div>
+<div class="tool">
+<div class="row">
+<div style="flex:2"><label for="seed">Seed keyword</label><input id="seed" value="coffee shop marketing" placeholder="e.g. home workout"></div>
+<div><label for="location">Location (optional)</label><input id="location" value="India" placeholder="e.g. India"></div>
+<div class="narrow"><button class="btn dark" id="runBtn">Generate ideas</button></div>
+</div>
+<div style="margin-top:10px">
+<button class="chip sampleBtn" data-seed="coffee shop marketing">coffee shop marketing</button>
+<button class="chip sampleBtn" data-seed="home workout">home workout</button>
+<button class="chip sampleBtn" data-seed="dental clinic">dental clinic</button>
+<button class="chip sampleBtn" data-seed="website design">website design</button>
+</div>
+<p id="meta" class="muted" role="status"></p>
+<div class="bars" id="intentBars"></div>
+<div class="row">
+<div><label for="search">Search ideas</label><input id="search" placeholder="Filter keywords…"></div>
+<div><label for="intentFilter">Intent</label><select id="intentFilter"><option value="">All intents</option><option>informational</option><option>commercial</option><option>transactional</option><option>navigational</option></select></div>
+<div><label for="diffFilter">Max difficulty (sample)</label><select id="diffFilter"><option value="100">Any</option><option value="30">≤ 30 (easy)</option><option value="55">≤ 55</option><option value="75">≤ 75</option></select></div>
+<div><label for="favOnly">Show</label><select id="favOnly"><option value="">All keywords</option><option value="1">★ Favorites only</option></select></div>
+</div>
+<div class="tblwrap"><table><thead><tr><th>★</th><th data-sort="keyword">Keyword ↕</th><th data-sort="intent">Intent ↕</th><th data-sort="volume">Volume/mo (sample) ↕</th><th data-sort="difficulty">Difficulty (sample) ↕</th><th data-sort="cpc">CPC ₹ (sample) ↕</th><th data-sort="opportunity">Opportunity ↕</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p id="rowCount" class="muted"></p>
+<div>
+<button class="btn dark small" id="exportCsv">⬇ Export CSV</button>
+<button class="btn ghost small" id="exportJson">⬇ Export JSON</button>
+<button class="btn ghost small" id="copyKws">Copy visible keywords</button>
+<button class="btn ghost small" id="saveList">Save favorites as a list</button>
+</div>
+<h3 style="margin-top:28px">Related questions</h3><div id="questions"></div>
+<h3 style="margin-top:24px">Saved lists &amp; search history (this browser)</h3>
+<div id="savedList"></div>
+<p class="muted" id="historyLine"></p>
+<button class="btn ghost small" id="clearSaved">Clear saved lists &amp; history</button>
+</div></div></section>
+
+<section id="features" style="background:#f1ebfe"><div class="wrap">
+<p class="eyebrow" style="color:#7c3aed">In the full PHP app</p><h2>Research without invented numbers</h2>
+<div class="cards">
+<article class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Seed expansion</h3><p>Question, transactional, commercial, informational, long-tail, location, and a–z variants — deduplicated, including plurals.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h13"/></svg><h3>Intent &amp; clustering</h3><p>Transparent intent rules you can edit, plus token-based topic clusters that preserve your manual groups.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg><h3>CSV metric import</h3><p>Import Keyword Planner-style exports with header aliases; every number keeps its source label, date, and history.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><h3>Honest scoring</h3><p>Difficulty and opportunity are scored only from imported or entered metrics. Unknown in, unknown out — never guessed.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><h3>Saved lists &amp; bulk actions</h3><p>Shortlist, group, archive, copy, and export selections; compare projects and shared-keyword overlap.</p></article>
+<article class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>Secure by default</h3><p>CSRF protection, prepared statements, ownership checks on every project and export, and rate limits.</p></article>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<p class="eyebrow" style="color:#7c3aed">Sample pricing — owner-editable</p><h2>Plans for every team size</h2>
+<div class="cards">
+<article class="card"><h3>Free</h3><p class="price">₹0<span class="muted" style="font-size:1rem">/month</span></p><ul><li>5 projects</li><li>2,000 keywords / project</li><li>10 saved lists</li><li>CSV import &amp; export</li></ul><button class="btn dark planBtn" data-plan="Free — ₹0/month">Choose Free</button></article>
+<article class="card featured"><h3>Pro</h3><p class="price">₹999<span class="muted" style="font-size:1rem">/month</span></p><ul><li>50 projects</li><li>20,000 keywords / project</li><li>100 saved lists</li><li>Project comparisons</li></ul><button class="btn dark planBtn" data-plan="Pro — ₹999/month">Choose Pro</button></article>
+<article class="card"><h3>Agency</h3><p class="price">₹2,499<span class="muted" style="font-size:1rem">/month</span></p><ul><li>500 projects</li><li>100,000 keywords / project</li><li>1,000 saved lists</li><li>Everything in Pro</li></ul><button class="btn dark planBtn" data-plan="Agency — ₹2,499/month">Choose Agency</button></article>
+</div>
+<p id="planNote" class="noticebox" role="status">Payment is <strong>not connected</strong> in this build. Choosing a plan here only records your selection in this browser — nothing is charged. In the full app, an admin sets plans manually until the owner connects a payment gateway.</p>
+</div></section>
+
+<section id="limits" style="background:#f1ebfe"><div class="wrap"><h2>Honest limits</h2>
+<div class="cards">
+<article class="card"><h3>No live volume data</h3><p>Google Keyword Planner / Ads API and third-party keyword APIs are not connected. They need the owner's account, developer token, OAuth, or API key.</p></article>
+<article class="card"><h3>Rule-based suggestions</h3><p>Ideas come from local modifier rules, not search-engine autocomplete, and no restricted results are scraped.</p></article>
+<article class="card"><h3>Demo vs full app</h3><p>This page shows labeled sample estimates. The PHP app stores projects in MySQL (SQLite demo fallback), imports your real metrics, and keeps unknown metrics unknown.</p></article>
+</div></div></section>
+
+<section id="faq"><div class="wrap"><h2>Frequently asked questions</h2>
+<details><summary>Are the volumes on this page real?</summary><p>No — they are deterministic sample estimates so you can test sorting, filtering, and exports. The full app only shows volumes you import or enter, or clearly labeled sample rows.</p></details>
+<details><summary>How do I get real search volume?</summary><p>Export from Google Keyword Planner and import the CSV, or connect an authorized keyword-data provider with your own credentials and check its terms and rate limits.</p></details>
+<details><summary>How is difficulty calculated?</summary><p>In the full app, from imported competition, log-volume, and keyword length; opportunity adds CPC and intent. With no data, difficulty stays unknown.</p></details>
+<details><summary>Can I export my shortlist?</summary><p>Yes — CSV export with scores and sources, for a whole project, a selection, or a saved list. This demo exports the visible rows.</p></details>
+<details><summary>How do I install the full app?</summary><p>PHP 8.3+ and MySQL 8 on shared hosting, run <code>install.php</code>, then delete it. Without MySQL it runs a labeled SQLite demo. See the README.</p></details>
+</div></section>
+
+<footer><div class="wrap"><strong>KeywordScope — Keyword Research Tool</strong><p>Built by Shubham Bagde · Core PHP 8.3 + MySQL 8 · Metrics on this page are fictional sample estimates.</p></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+$('#burger').addEventListener('click',()=>$('#links').classList.toggle('open'));
+$$('#links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function intentOf(k){if(/\b(price|cost|buy|near me|book|hire|order|fees?)\b/.test(k))return'transactional';
+ if(/\b(best|top|review|vs|agency|service|company|ideas|examples)\b/.test(k))return'commercial';
+ if(/\b(login|official|website)\b/.test(k))return'navigational';return'informational'}
+let rows=[],sortKey='opportunity',sortDir=-1;
+const FAV='keywordscope_favs',LISTS='keywordscope_lists',HIST='keywordscope_history';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function generate(){
+ const seed=$('#seed').value.trim().toLowerCase().replace(/\s+/g,' ');
+ if(!seed){toast('Enter a seed keyword');return}
+ const loc=$('#location').value.trim();
+ const mods=['','best ','top ','how to do ','what is ','why ','guide to ','tips for ','ideas for ','examples of ','checklist for ','mistakes in ','for beginners',' for small business',' near me',' cost',' price',' services',' agency',' company',' reviews',' vs alternatives',' in 2026',' step by step',' free tools',' template',' strategy',' for startups',' online'];
+ if(loc)mods.push(' in '+loc.toLowerCase(),' near '+loc.toLowerCase());
+ const seen=new Set();rows=[];
+ mods.forEach(m=>{const k=(m.startsWith(' ')||m===''||/^(for|near|in|vs|step|free|template|strategy|online)/.test(m)?seed+m:m+seed).trim();
+   if(seen.has(k))return;seen.add(k);
+   const h=hash(k),volume=50+(h%19950),difficulty=8+(h>>5)%88,cpc=Math.round((12+(h>>9)%480))/1;
+   const intent=intentOf(k);
+   const opportunity=Math.max(1,Math.min(99,Math.round(Math.log10(volume)*18+(100-difficulty)*.45+(intent==='transactional'?12:intent==='commercial'?8:0))));
+   rows.push({keyword:k,intent,volume,difficulty,cpc,opportunity,sample:true})});
+ const hist=load(HIST,[]);if(hist[0]!==seed){hist.unshift(seed);save(HIST,hist.slice(0,8))}
+ $('#meta').textContent=rows.length+' ideas for “'+seed+'”'+(loc?' · '+loc:'')+' · volume/difficulty/CPC are sample estimates, not real search data.';
+ renderBars();renderRows();renderQuestions(seed);renderSaved();
+}
+function renderBars(){
+ const intents=['informational','commercial','transactional','navigational'];
+ $('#intentBars').innerHTML=intents.map(i=>{const n=rows.filter(r=>r.intent===i).length;const pct=rows.length?Math.round(n/rows.length*100):0;
+  return '<div class="stat"><b>'+n+'</b>'+i+'<div class="catbar"><i style="width:'+pct+'%"></i></div><small class="muted">'+pct+'% of ideas</small></div>'}).join('');
+}
+function visible(){
+ const q=$('#search').value.toLowerCase(),it=$('#intentFilter').value,maxD=+$('#diffFilter').value,favOnly=$('#favOnly').value;
+ const favs=new Set(load(FAV,[]));
+ let v=rows.filter(r=>(!q||r.keyword.includes(q))&&(!it||r.intent===it)&&r.difficulty<=maxD&&(!favOnly||favs.has(r.keyword)));
+ v.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (x>y?1:x<y?-1:0)*sortDir});
+ return v;
+}
+function renderRows(){
+ const favs=new Set(load(FAV,[]));const v=visible();
+ const pill={informational:'info',commercial:'comm',transactional:'trans',navigational:'navi'};
+ $('#tbody').innerHTML=v.map(r=>'<tr><td><button class="fav '+(favs.has(r.keyword)?'on':'')+'" data-kw="'+r.keyword.replace(/"/g,'&quot;')+'" aria-label="Favorite '+r.keyword.replace(/"/g,'&quot;')+'">★</button></td><td><strong>'+r.keyword.replace(/</g,'&lt;')+'</strong></td><td><span class="pill '+pill[r.intent]+'">'+r.intent.toUpperCase()+'</span></td><td>'+r.volume.toLocaleString('en-IN')+'</td><td>'+r.difficulty+'<div class="diffbar"><i style="width:'+r.difficulty+'%"></i></div></td><td>₹'+r.cpc+'</td><td><strong>'+r.opportunity+'</strong></td></tr>').join('')||'<tr><td colspan="7">No keywords match your filters. Try clearing search or favorites.</td></tr>';
+ $('#rowCount').textContent=v.length+' of '+rows.length+' ideas shown · all metrics are sample estimates';
+ $$('.fav').forEach(b=>b.addEventListener('click',()=>{const f=new Set(load(FAV,[]));
+   f.has(b.dataset.kw)?f.delete(b.dataset.kw):f.add(b.dataset.kw);save(FAV,[...f]);renderRows();toast(f.has(b.dataset.kw)?'Added to favorites':'Removed from favorites')}));
+}
+function renderQuestions(seed){
+ const qs=['How do I start with '+seed+'?','What does '+seed+' cost?','What are common '+seed+' mistakes?','How long does '+seed+' take to show results?','Which '+seed+' tools are worth using?'];
+ $('#questions').innerHTML=qs.map(q=>'<button class="chip qBtn">'+q+'</button>').join('');
+ $$('.qBtn').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.textContent);toast('Question copied')}catch(e){toast(b.textContent)}}));
+}
+$('#runBtn').addEventListener('click',generate);
+$('#seed').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+$$('.sampleBtn').forEach(b=>b.addEventListener('click',()=>{$('#seed').value=b.dataset.seed;generate()}));
+['search','intentFilter','diffFilter','favOnly'].forEach(id=>$('#'+id).addEventListener('input',renderRows));
+$$('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;sortDir=sortKey===k?-sortDir:(k==='keyword'||k==='intent'?1:-1);sortKey=k;renderRows();toast('Sorted by '+k)}));
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function csvCell(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$('#exportCsv').addEventListener('click',()=>{const v=visible();if(!v.length)return toast('Nothing to export');
+ const out=[['keyword','intent','volume_sample','difficulty_sample','cpc_inr_sample','opportunity','data_type'],...v.map(r=>[r.keyword,r.intent,r.volume,r.difficulty,r.cpc,r.opportunity,'sample_estimate'])];
+ download('keywords-sample.csv',out.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');toast('CSV exported')});
+$('#exportJson').addEventListener('click',()=>{download('keywords-sample.json',JSON.stringify(visible(),null,2),'application/json');toast('JSON exported')});
+$('#copyKws').addEventListener('click',async()=>{const v=visible();if(!v.length)return toast('Nothing to copy');
+ try{await navigator.clipboard.writeText(v.map(r=>r.keyword).join('\n'));toast(v.length+' keywords copied')}catch(e){toast('Copy blocked by browser')}});
+function renderSaved(){
+ const lists=load(LISTS,[]),hist=load(HIST,[]);
+ $('#savedList').innerHTML=lists.length?lists.map((l,i)=>'<div class="savedItem"><div><strong>'+l.name.replace(/</g,'&lt;')+'</strong><br><small class="muted">'+l.keywords.length+' keywords · '+new Date(l.at).toLocaleDateString()+' · '+l.keywords.slice(0,3).join(', ').replace(/</g,'&lt;')+(l.keywords.length>3?'…':'')+'</small></div><div><button class="btn ghost small" data-act="copy" data-i="'+i+'">Copy</button><button class="btn ghost small" data-act="rename" data-i="'+i+'">Rename</button><button class="btn ghost small" data-act="del" data-i="'+i+'">Delete</button></div></div>').join('')
+ :'<p class="muted">No saved lists yet. Star some keywords, then save them as a list.</p>';
+ $('#historyLine').textContent=hist.length?'Recent seeds: '+hist.join(' · '):'';
+ $$('#savedList button').forEach(b=>b.addEventListener('click',async()=>{
+   const lists=load(LISTS,[]),i=+b.dataset.i;
+   if(b.dataset.act==='del'){lists.splice(i,1);save(LISTS,lists);renderSaved();toast('List deleted')}
+   if(b.dataset.act==='rename'){const n=prompt('Rename list',lists[i].name);if(n){lists[i].name=n;save(LISTS,lists);renderSaved();toast('Renamed')}}
+   if(b.dataset.act==='copy'){try{await navigator.clipboard.writeText(lists[i].keywords.join('\n'));toast('List copied')}catch(e){toast('Copy blocked by browser')}}
+ }));
+}
+$('#saveList').addEventListener('click',()=>{
+ const favs=load(FAV,[]);const kws=rows.filter(r=>favs.includes(r.keyword)).map(r=>r.keyword);
+ const use=kws.length?kws:visible().slice(0,10).map(r=>r.keyword);
+ if(!use.length)return toast('Generate ideas first');
+ const name=prompt('Name this list','Shortlist — '+$('#seed').value.trim());if(!name)return;
+ const lists=load(LISTS,[]);lists.unshift({name,keywords:use,at:new Date().toISOString()});save(LISTS,lists.slice(0,30));renderSaved();
+ toast('Saved '+use.length+' keywords'+(kws.length?' (favorites)':' (top visible — star keywords to choose)'))});
+$('#clearSaved').addEventListener('click',()=>{save(LISTS,[]);save(HIST,[]);save(FAV,[]);renderSaved();renderRows();toast('Cleared')});
+$$('.planBtn').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('keywordscope_plan',b.dataset.plan);
+ $('#planNote').innerHTML='Selected: <strong>'+b.dataset.plan+'</strong> (saved in this browser). Payment is <strong>not connected</strong> — nothing was charged. In the full app an admin activates plans manually until the owner connects a gateway.';toast('Plan selected — no payment taken')}));
+generate();
+</script></body></html>
